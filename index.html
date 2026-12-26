@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Person ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b19;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+    radial-gradient(ellipse at 20% 20%, #29234c 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, #302044 0%, transparent 50%),
+    linear-gradient(135deg, #080b19, #111329, #090b18);
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+/* INTRO */
+
+.intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.small-title {
+    color: #d8b8ff;
+    letter-spacing: 5px;
+    font-size: 10px;
+    margin-bottom: 25px;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 9vw, 65px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.intro h1 span {
+    color: #e5b9ff;
+    font-style: italic;
+}
+
+.intro p {
+    color: #aaa9c3;
+    font-size: 13px;
+    margin-top: 22px;
+    letter-spacing: 1px;
+}
+
+.scroll {
+    margin-top: 65px;
+    color: #c5b4df;
+    font-size: 11px;
+    letter-spacing: 3px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(10px); }
+}
+
+/* ENVELOPE */
+
+.envelope-section {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 25px;
+}
+
+.envelope {
+    width: 260px;
+    height: 175px;
+    background: linear-gradient(135deg, #a987c7, #74578e);
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 0 50px #c38aff33;
+    transition: .5s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 100px solid #d1a9e9;
+    transform-origin: top;
+    transition: .6s;
+    z-index: 3;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "❤️";
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    z-index: 4;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 145px;
+    background: #fff9f1;
+    left: 5%;
+    bottom: 5px;
+    transition: .7s;
+    border-radius: 4px;
+}
+
+.envelope.open .letter {
+    transform: translateY(-100px);
+}
+
+.envelope-text {
+    margin-top: 35px;
+    color: #d8c1f3;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* LETTER */
+
+.letter-content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 80px 25px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1.2s;
+    display: none;
+}
+
+.letter-content.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.label {
+    color: #c6a0ec;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.letter-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    font-weight: 400;
+    margin-bottom: 35px;
+}
+
+.letter-content h2 span {
+    color: #e6b9ff;
+    font-style: italic;
+}
+
+.message {
+    color: #c5c2d5;
+    font-size: 14px;
+    line-height: 2.2;
+    text-align: left;
+}
+
+.message p {
+    margin-bottom: 25px;
+}
+
+.highlight {
+    color: #edc5ff;
+}
+
+/* QUOTE */
+
+.quote {
+    margin: 70px 0;
+    padding: 40px 20px;
+    border-top: 1px solid #ffffff20;
+    border-bottom: 1px solid #ffffff20;
+}
+
+.quote h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #e8ccff;
+}
+
+/* ENDING */
+
+.ending {
+    text-align: center;
+    padding: 100px 25px 120px;
+}
+
+.ending h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 8vw, 55px);
+    font-weight: 400;
+}
+
+.ending h1 span {
+    color: #e7baff;
+    font-style: italic;
+}
+
+.ending p {
+    color: #aaa8c0;
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+.heart {
+    font-size: 45px;
+    margin: 30px 0;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+footer {
+    text-align: center;
+    color: #77758e;
+    font-size: 10px;
+    padding: 30px;
+    letter-spacing: 2px;
+}
+
+/* FLOATING HEARTS */
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+button {
+    margin-top: 30px;
+    padding: 14px 30px;
+    border: 1px solid #d9b2f3;
+    border-radius: 50px;
+    background: transparent;
+    color: #edcaff;
+    font-family: 'Poppins';
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #c18ae8;
+    color: #111;
+    box-shadow: 0 0 25px #c18ae855;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div id="stars"></div>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+    <div class="small-title">
+        A LITTLE SOMETHING FOR YOU
+    </div>
+
+    <h1>
+        To My<br>
+        <span>Favorite Person.</span>
+    </h1>
+
+    <p>
+        Before this year ends, there's something I want you to know.
+    </p>
+
+    <div class="scroll">
+        SCROLL TO DISCOVER ↓
+    </div>
+
+</section>
+
+
+<!-- ENVELOPE -->
+
+<section class="envelope-section">
+
+    <div class="small-title">
+        A LETTER FROM MY HEART
+    </div>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="letter"></div>
+    </div>
+
+    <div class="envelope-text">
+        Tap the envelope to open your letter ♡
+    </div>
+
+</section>
+
+
+<!-- LETTER CONTENT -->
+
+<section class="letter-content" id="letterContent">
+
+    <div class="label">
+        DECEMBER 2026
+    </div>
+
+    <h2>
+        Dear <span>My Love,</span>
+    </h2>
+
+    <div class="message">
+
+        <p>
+            Sebelum tahun ini benar-benar berakhir,
+            ada satu hal yang ingin aku sampaikan.
+            <span class="highlight">Terima kasih.</span>
+            Terima kasih karena sudah menjadi bagian
+            dari perjalanan hidupku dalam 7 bulan
+	    di tahun ini.
+        </p>
+
+        <p>
+            Mungkin aku nggak selalu bisa menemukan
+            kata-kata yang tepat untuk menjelaskan
+            betapa berharganya kehadiranmu.
+            Tapi satu hal yang pasti, aku bersyukur
+            karena pernah dipertemukan dengan seseorang
+            seperti kamu yang jujur, cantik, baik, setia,
+	    dan aku sangat benar" beruntung memilikimu.
+
+        </p>
+
+        <p>
+            Terima kasih untuk setiap waktu yang kamu
+            luangkan, setiap cerita yang kamu bagikan,
+            setiap perhatian kecil, dan setiap momen
+            sederhana yang mungkin terlihat biasa,
+            tetapi punya arti tersendiri buat aku.
+        </p>
+
+        <p>
+            Aku tahu, sepanjang tahun ini nggak semuanya
+            berjalan dengan mudah. Ada hari-hari yang
+            menyenangkan, ada juga hari ketika semuanya
+            terasa sulit. Kita mungkin pernah berbeda
+            pendapat, salah memahami satu sama lain,
+            atau melewati keadaan yang nggak selalu
+            sesuai harapan.
+        </p>
+
+        <p>
+            Tapi dari semua itu, aku belajar bahwa
+            seseorang yang berarti bukan hanya tentang
+            seberapa banyak kebahagiaan yang diberikan,
+            melainkan juga tentang betapa berharganya
+            kehadirannya dalam hidup kita.
+        </p>
+
+        <p>
+            Aku nggak bisa menjanjikan bahwa tahun
+            berikutnya akan selalu sempurna. Aku juga
+            masih punya banyak kekurangan yang perlu
+            aku perbaiki. Tapi aku berharap kita bisa
+            terus belajar menjadi lebih baik,
+            saling memahami, dan menghargai satu sama lain.
+        </p>
+
+        <p>
+            Kalau suatu hari nanti kamu merasa lelah,
+            semoga kamu selalu ingat bahwa kamu adalah
+            seseorang yang sangat berarti dan pantas
+            mendapatkan hal-hal baik dalam hidup. Aku minta
+	    maaf belom bisa menjadi yang terbaik untuk kamu
+	    aku masih selalu buat kamu kecewa dan sedih,
+	    di tahun yang baru nanti aku usahain untuk menjadi
+	    lebih baik lagi aku ingin membuat kamu,
+	    seneng dan bahagia semoga nanti kita bisa bersama"
+	    sampai tua nanti.
+        </p>
+
+        <p>
+            Dan untuk semua hal yang mungkin belum
+            sempat aku ucapkan sepanjang tahun ini,
+            <span class="highlight">
+                I'm genuinely grateful to have you in my life.
+            </span>
+        </p>
+
+        <p>
+            Terima kasih sudah menjadi bagian dari
+            cerita tahun 2026-ku. Terima kasih sudah
+            hadir dengan segala keunikanmu.
+        </p>
+
+    </div>
+
+    <div class="quote">
+        <h2>
+            "Some people make an entire year
+            worth remembering just by being in it."
+        </h2>
+    </div>
+
+    <div class="message">
+
+        <p>
+            Selamat menyambut tahun yang baru,
+            sayang. Semoga 2027 membawa lebih banyak
+            kebahagiaan, kesempatan, kesehatan,
+            dan hal-hal indah untukmu.
+        </p>
+
+        <p>
+            Semoga semua hal yang sedang kamu
+            perjuangkan satu per satu menemukan
+            jalannya. Aku berharap kamu selalu
+            punya alasan untuk tersenyum dan
+            bangga terhadap dirimu sendiri.
+        </p>
+
+        <p>
+            Whatever happens next year,
+            I hope life treats you kindly.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ENDING -->
+
+<section class="ending">
+
+    <div class="small-title">
+        ONE LAST THING...
+    </div>
+
+    <h1>
+        Thank You<br>
+        <span>For Everything.</span>
+    </h1>
+
+    <div class="heart">❤️</div>
+
+    <p>
+        One year, countless memories,<br>
+        and a person I'll always be grateful for.
+        <br><br>
+        Here's to a beautiful new chapter.<br>
+        <span style="color:#e7baff">
+            2026 → 2027
+        </span>
+    </p>
+
+    <button onclick="showLove()">
+        Click for one last message ♡
+    </button>
+
+    <p id="lastMessage"
+       style="display:none;color:#edc5ff;margin-top:30px;">
+        You're one of the best parts of my 2026.
+        Thank you for existing. ❤️
+    </p>
+
+</section>
+
+<footer>
+    MADE WITH LOVE · DECEMBER 2026
+    <br><br>
+    JUST FOR YOU ♡
+</footer>
+
+
+<script>
+
+// STARS
+
+const stars = document.getElementById("stars");
+
+for(let i=0; i<100; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+
+    let size = Math.random()*3+1;
+
+    star.style.width = size+"px";
+    star.style.height = size+"px";
+    star.style.left = Math.random()*100+"%";
+    star.style.top = Math.random()*100+"%";
+    star.style.animationDelay = Math.random()*4+"s";
+
+    stars.appendChild(star);
+}
+
+
+// OPEN LETTER
+
+function openLetter() {
+
+    const envelope = document.getElementById("envelope");
+    const content = document.getElementById("letterContent");
+
+    if(envelope.classList.contains("open")) return;
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        content.style.display = "block";
+
+        setTimeout(() => {
+            content.classList.add("show");
+            content.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 100);
+
+    }, 800);
+
+    createHearts();
+}
+
+
+// FLOATING HEARTS
+
+function createHearts() {
+
+    const icons = ["♡","♥","✨","💗","🌸"];
+
+    for(let i=0; i<25; i++) {
+
+        let heart = document.createElement("div");
+
+        heart.className = "floating";
+        heart.innerHTML = icons[
+            Math.floor(Math.random()*icons.length)
+        ];
+
+        heart.style.left = Math.random()*100+"%";
+        heart.style.fontSize = (15+Math.random()*20)+"px";
+        heart.style.animationDuration = (5+Math.random()*5)+"s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+    }
+}
+
+
+// LAST MESSAGE
+
+function showLove() {
+
+    document.getElementById("lastMessage").style.display = "block";
+
+    createHearts();
+
+}
+
+</script>
+
+</body>
+</html>
